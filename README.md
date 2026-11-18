@@ -356,7 +356,7 @@ Capturados na versão web do app, em modo demonstração. O mapa nativo só apar
 
 ## Vídeo
 
-[link do vídeo de até 3 minutos com o app rodando]
+Vídeo do app rodando no celular, conectado à API C#: https://youtu.be/pQqR8QZVwGQ
 
 ## Limitações conhecidas
 
