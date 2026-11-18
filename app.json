@@ -1,14 +1,18 @@
 {
   "expo": {
-    "name": "GS_MOBILE",
-    "slug": "GS_MOBILE",
+    "name": "WaterLine Gari",
+    "slug": "waterline-gari",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "gsmobile",
+    "scheme": "waterlinegari",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "O WaterLine usa a sua localização somente enquanto você está em serviço, para mostrar os chamados perto de você.",
+        "NSCameraUsageDescription": "O WaterLine usa a câmera para registrar a foto de antes e a foto de depois da limpeza."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -17,10 +21,15 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA"
+      ]
     },
     "web": {
-      "output": "server",
+      "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -28,11 +37,27 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#0B4FA8",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O WaterLine usa a sua localização somente enquanto você está em serviço, para mostrar os chamados perto de você."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "O WaterLine usa a câmera para registrar a foto de antes e a foto de depois da limpeza.",
+          "photosPermission": "O WaterLine acessa as fotos apenas no modo de demonstração."
+        }
+      ],
+      "expo-font",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
