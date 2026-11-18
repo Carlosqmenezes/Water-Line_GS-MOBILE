@@ -88,6 +88,8 @@ export type FotoParaEnvio = {
   uri: string;
   nome: string;
   tipo: string;
+  /** Lê o conteúdo do arquivo guardado no aparelho, para o envio multipart. */
+  lerBytes: () => Promise<Uint8Array>;
 };
 
 /** Resposta de POST /auth/login. */

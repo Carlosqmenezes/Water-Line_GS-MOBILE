@@ -18,8 +18,11 @@ import type { WaterLineApi } from './waterLineApi';
 const TEMPO_LIMITE_MS = 10_000;
 const TEMPO_LIMITE_ENVIO_FOTOS_MS = 45_000;
 
-/** Parte de arquivo no formato que o FormData do React Native envia a partir de uma URI local. */
-type ArquivoFormData = { uri: string; name: string; type: string };
+/**
+ * Parte de arquivo no formato que o fetch do Expo (expo/fetch) monta no multipart:
+ * nome, tipo e uma função que devolve os bytes. Ele não aceita o formato antigo { uri, name, type }.
+ */
+type ArquivoFormData = { name: string; type: string; bytes: () => Promise<Uint8Array> };
 
 /** O que o cliente precisa saber sobre a sessão do agente. */
 export type OpcoesHttpApi = {
@@ -60,8 +63,8 @@ export function urlValida(url: string): boolean {
 }
 
 function comoArquivo(foto: FotoParaEnvio): Blob {
-  const arquivo: ArquivoFormData = { uri: foto.uri, name: foto.nome, type: foto.tipo };
-  // O FormData do React Native aceita { uri, name, type }; a tipagem do DOM só conhece Blob.
+  const arquivo: ArquivoFormData = { name: foto.nome, type: foto.tipo, bytes: foto.lerBytes };
+  // A tipagem do DOM só conhece Blob.
   return arquivo as unknown as Blob;
 }
 
@@ -80,8 +83,11 @@ export function criarHttpApi(urlBase: string, { token = null, aoPerderSessao }: 
         headers: { Accept: 'application/json', ...autorizacao, ...opcoes.headers },
         signal: controlador.signal,
       });
-    } catch {
+    } catch (erro) {
       // Falha de rede, API fora do ar ou tempo esgotado: tudo vira "sem conexão".
+      if (__DEV__) {
+        console.warn(`[httpApi] ${opcoes.method ?? 'GET'} ${caminho} falhou:`, String(erro));
+      }
       throw new ApiErro('rede', 'Sem conexão com a central.');
     } finally {
       clearTimeout(temporizador);

@@ -85,7 +85,12 @@ export async function capturarFoto(chamadoId: number, etapa: EtapaFoto, origem: 
 /** Monta a parte de arquivo do multipart a partir da URI guardada. */
 export function montarFotoParaEnvio(uri: string, chamadoId: number, etapa: EtapaFoto): FotoParaEnvio {
   const tipo = tipoPorExtensao(uri);
-  return { uri, nome: `chamado-${chamadoId}-${etapa}.${extensaoPorTipo(tipo)}`, tipo };
+  return {
+    uri,
+    nome: `chamado-${chamadoId}-${etapa}.${extensaoPorTipo(tipo)}`,
+    tipo,
+    lerBytes: () => new File(uri).bytes(),
+  };
 }
 
 /** Apaga do aparelho as fotos de um chamado já encerrado. */
