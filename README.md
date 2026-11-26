@@ -14,7 +14,7 @@ Aplicativo do gari da **WaterLine** (FIAP · Global Solution 2026.2 · Mobile De
 | Parte | Repositório |
 | --- | --- |
 | App do gari (Mobile, Expo), este repositório | https://github.com/Carlosqmenezes/Water-Line_GS-MOBILE |
-| API principal (C#), consumida pelo app | [https://github.com/Carlosqmenezes/Water-Line_GS_C-Sharp](https://github.com/Carlosqmenezes/GS_WATER-LINE_C-Sharp) |
+| API principal (C#), consumida pelo app | https://github.com/Carlosqmenezes/GS_WATER-LINE_C-Sharp |
 
 ## Ficha da CitizenTech
 
